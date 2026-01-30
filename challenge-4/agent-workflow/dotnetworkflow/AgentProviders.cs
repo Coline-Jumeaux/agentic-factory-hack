@@ -35,6 +35,13 @@ public static class AgentServiceProvider
 
         return agents;
     }
+    public static AIAgent GetExecutiveSummaryAgent(AIProjectClient projectClient, ILogger logger)
+    {
+        // ExecutiveSummaryAgent - compiles comprehensive executive summary of all findings and recommendations
+        var executiveSummaryAgent = projectClient.GetAIAgent("ExecutiveSummaryAgent");
+        logger.LogInformation("Retrieved Agent Service agent: {AgentName}", executiveSummaryAgent.Name);
+        return executiveSummaryAgent;
+    }
 }
 
 /// <summary>
@@ -103,6 +110,7 @@ public static class A2AAgentProvider
     /// Retrieves agents from A2A-compatible endpoints (Python services from Challenge 3).
     /// - MaintenanceSchedulerAgent: Schedules maintenance windows based on technician availability
     /// - PartsOrderingAgent: Orders required parts for repairs
+    /// - ExecutiveSummaryAgent: Compiles comprehensive executive summary of all findings and recommendations
     /// </summary>
     public static async Task<List<AIAgent>> GetAgentsAsync(IConfiguration config, ILogger logger)
     {
@@ -131,6 +139,18 @@ public static class A2AAgentProvider
         {
             logger.LogWarning("PARTS_ORDERING_AGENT_URL not configured - PartsOrderingAgent will be skipped");
         }
+
+        // ExecutiveSummaryAgent - compiles comprehensive executive summary
+        // var executiveSummaryUrl = config["EXECUTIVE_SUMMARY_AGENT_URL"];
+        // if (!string.IsNullOrEmpty(executiveSummaryUrl))
+        // {
+        //     var agent = await ResolveA2AAgentAsync(executiveSummaryUrl, "ExecutiveSummaryAgent", logger);
+        //     if (agent != null) agents.Add(agent);
+        // }
+        // else
+        // {
+        //     logger.LogWarning("EXECUTIVE_SUMMARY_AGENT_URL not configured - ExecutiveSummaryAgent will be skipped");
+        // }
 
         return agents;
     }

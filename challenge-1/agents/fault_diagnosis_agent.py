@@ -71,7 +71,12 @@ Grounding rules (IMPORTANT):
                         project_connection_id="machine-data-connection"
                     ),
 
-                    # TODO: add Foundry IQ MCP tool
+                    MCPTool(
+    server_label="machine-wiki",
+    server_url=machine_wiki_mcp_endpoint,
+    require_approval="never",
+    project_connection_id="machine-wiki-connection"
+)
 
                 ]
 
@@ -91,7 +96,7 @@ Grounding rules (IMPORTANT):
             response = openai_client.responses.create(
                 conversation=conversation.id,
                 input="""
-                    Hello, what can the issue be when machine-001 has curing temperature reading of 179.2°C that exceeds warning threshold of 178°C?
+                    Hello, what can the issue be when machine-001 has curing temperature reading of 179.2°C that exceeds the warning threshold of 178°C?
                 """,
                 extra_body={"agent": {"name": agent.name,
                                       "type": "agent_reference"}},

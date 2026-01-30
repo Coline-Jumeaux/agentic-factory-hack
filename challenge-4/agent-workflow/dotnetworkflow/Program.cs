@@ -155,6 +155,9 @@ app.MapPost("/api/analyze_machine/stream", async (
         
         agents.AddRange(await A2AAgentProvider.GetAgentsAsync(config, logger));
 
+        agents.Add(AgentServiceProvider.GetExecutiveSummaryAgent(projectClient, logger));
+
+
         // Send workflow_started event
         await SendEventAsync(new SseWorkflowStarted
         {

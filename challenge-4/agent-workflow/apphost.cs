@@ -26,6 +26,7 @@ var dotnetworkflow = builder.AddCSharpApp("dotnetworkflow", "./dotnetworkflow/Fa
     .WithReference(app)
     .WithEnvironment("MAINTENANCE_SCHEDULER_AGENT_URL", ReferenceExpression.Create($"{appApiEndpoint}/maintenance-scheduler"))
     .WithEnvironment("PARTS_ORDERING_AGENT_URL", ReferenceExpression.Create($"{appApiEndpoint}/parts-ordering"))
+    .WithEnvironment("EXECUTIVE_SUMMARY_AGENT_URL", ReferenceExpression.Create($"{appApiEndpoint}/executive-summary"))
     .WithHttpHealthCheck("/health");
 #pragma warning restore ASPIRECSHARPAPPS001 // Type is for evaluation purposes only and is subject to change or removal in future updates. Suppress this diagnostic to proceed.
 // Use the externally reachable HTTP endpoint for the frontend (Aspire also creates an internal/proxied endpoint).

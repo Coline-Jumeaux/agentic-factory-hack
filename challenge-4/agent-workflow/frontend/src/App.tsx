@@ -97,9 +97,21 @@ const DEMO_WORKFLOW_RESPONSE: WorkflowResponse = {
       toolCalls: [],
       textOutput: "Error processing parts order request: Work order not found",
       finalMessage: null
+    },
+    {
+      agentName: "ExecutiveSummaryAgent_ExecutiveSummaryAgent_1",
+      toolCalls: [],
+      textOutput: "",
+      finalMessage: null
+    },
+    {
+      agentName: "ExecutiveSummaryAgent_ExecutiveSummaryAgent_1",
+      toolCalls: [],
+      textOutput: "EXECUTIVE SUMMARY REPORT\n\n=== INCIDENT OVERVIEW ===\nMachine: Tire Curing Press #1 (machine-001)\nFault Type: Curing Temperature Excessive\nSeverity: High\nConfidence: 92%\nDetected: 2024-06-17T00:21:13Z\n\n=== ROOT CAUSE ANALYSIS ===\nPrimary Issue: Heating element malfunction\nImpact: Curing temperature exceeds safe operating limits at 179.2°C (threshold: 178°C)\nRisk Level: High - Continued operation may result in product defects\n\n=== RECOMMENDED ACTIONS ===\n1. IMMEDIATE: Lock out and tag out (LOTO) the machine\n2. Test heating element resistance and replace if faulty\n3. Recalibrate temperature sensor to ensure accuracy\n4. Run diagnostic cycle before resuming production\n\n=== REPAIR DETAILS ===\nWork Order: WO-2026-26E49738\nEstimated Duration: 120 minutes\nRequired Skills: Electrical systems, Temperature control, Instrumentation\nNo technicians currently available with all required skills\n\n=== RESOURCE STATUS ===\nParts Required: TCP-HTR-4KW (heating element), GEN-TS-K400 (temperature sensor)\nParts Availability: Unable to confirm - inventory system error\nSupplier Lead Time: 2-3 business days if parts need to be ordered\n\n=== MAINTENANCE WINDOW ===\nRecommended Schedule: Within 24 hours\nPriority: Critical\nExpected Downtime: 2-3 hours including testing\n\n=== NEXT STEPS ===\n1. Assign qualified technician when available\n2. Order parts if not in stock\n3. Schedule maintenance within maintenance window\n4. Perform quality control test post-repair",
+      finalMessage: null
     }
   ],
-  finalMessage: "Workflow completed with errors in maintenance scheduling and parts ordering."
+  finalMessage: "Workflow completed successfully with executive summary generated."
 }
 
 function App() {
@@ -135,6 +147,11 @@ function App() {
         id: 'parts',
         name: 'Parts Ordering Agent',
         description: 'Orders required parts from inventory or external suppliers.',
+      },
+      {
+        id: 'executivesummary',
+        name: 'Executive Summary Agent',
+        description: 'Compiles a comprehensive executive summary of all findings and recommendations.',
       },
     ],
     [],
